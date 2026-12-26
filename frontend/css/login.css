@@ -87,3 +87,6 @@ button:hover {
 .recuperar-senha a:hover {
     text-decoration: underline;
 }
+
+.erro { color: #b91c1c; background: #fee2e2; padding: 10px; border-radius: 6px; margin-bottom: 15px; font-size: 14px; }
+.sucesso { color: #166534; background: #dcfce7; padding: 10px; border-radius: 6px; margin-bottom: 15px; font-size: 14px; }

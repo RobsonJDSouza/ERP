@@ -1,36 +1,46 @@
-from flask import Flask, render_template
 from pathlib import Path
+from flask import Flask, render_template
+from sqlalchemy import text
+
 from config import Config
 from database import db
-from models import Usuario
-from sqlalchemy import text
+import models  # noqa: F401  (registra todas as tabelas)
 from routes.auth import auth_bp
+from routes.api.usuarios import usuarios_bp
+from routes.api.categorias import categorias_bp
+from routes.api.produtos import produtos_bp
+from routes.api.estoque import estoque_bp
+from routes.api.dashboard import dashboard_bp
+from utils.decorators import login_obrigatorio
 
 
 def criar_app():
-
-    # Localização da pasta frontend
     frontend = Path(__file__).resolve().parent.parent / "frontend"
 
     app = Flask(
         __name__,
         template_folder=str(frontend / "pages"),
-        static_folder=str(frontend)
+        static_folder=str(frontend),
     )
-
     app.config.from_object(Config)
     db.init_app(app)
-    app.register_blueprint(auth_bp)
+
+    for bp in (auth_bp, usuarios_bp, categorias_bp,
+               produtos_bp, estoque_bp, dashboard_bp):
+        app.register_blueprint(bp)
 
     with app.app_context():
         db.create_all()
 
-    # Tela inicial
     @app.route("/")
     def inicio():
         return render_template("login.html")
 
-    # Teste do banco
+    @app.route("/painel")
+    @login_obrigatorio
+    def painel():
+        return "Login realizado! (painel em construção)"
+
     @app.route("/teste-banco")
     def teste_banco():
         try:
