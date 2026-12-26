@@ -4,7 +4,7 @@ from dotenv import load_dotenv
 from sqlalchemy.engine import URL
 
 # Localização da pasta principal
-RAIZ = Path(__file__).resolve().parents[2]
+RAIZ = Path(__file__).resolve().parents[1]
 
 # Carregar configurações do .env
 load_dotenv(RAIZ / ".env")
