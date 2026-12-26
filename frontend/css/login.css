@@ -72,3 +72,18 @@ button {
 button:hover {
     background-color: #1d4ed8;
 }
+
+.recuperar-senha {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.recuperar-senha a {
+    color: #2563eb;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.recuperar-senha a:hover {
+    text-decoration: underline;
+}

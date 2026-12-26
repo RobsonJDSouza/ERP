@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nova senha - Sistema de Gestão</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <h1>Cadastrar nova senha</h1>
+
+        <form method="POST">
+
+            <div class="campo">
+
+                <label for="senha">Nova senha</label>
+
+                <input
+                    type="password"
+                    id="senha"
+                    name="senha"
+                    placeholder="Digite sua nova senha"
+                    autocomplete="new-password"
+                    required
+                >
+
+            </div>
+
+            <div class="campo">
+
+                <label for="confirmar_senha">
+                    Confirmar senha
+                </label>
+
+                <input
+                    type="password"
+                    id="confirmar_senha"
+                    name="confirmar_senha"
+                    placeholder="Repita sua nova senha"
+                    autocomplete="new-password"
+                    required
+                >
+
+            </div>
+
+            <button type="submit">
+                Alterar senha
+            </button>
+
+            <div class="recuperar-senha">
+                <a href="/">Voltar para o login</a>
+            </div>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

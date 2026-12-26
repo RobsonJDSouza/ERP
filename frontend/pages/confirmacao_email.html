@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Recuperação de senha</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <h1>Verifique seu e-mail</h1>
+
+        <p>
+            Se o e-mail estiver cadastrado no sistema,
+            você receberá um link para recuperar sua senha.
+        </p>
+
+        <p>Verifique também a pasta de spam.</p>
+
+        <form action="/" method="GET">
+
+            <button type="submit">
+                OK
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>
