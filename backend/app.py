@@ -1,7 +1,6 @@
 from pathlib import Path
 from flask import Flask, render_template
 from sqlalchemy import text
-
 from config import Config
 from database import db
 import models  # noqa: F401  (registra todas as tabelas)
@@ -12,6 +11,7 @@ from routes.api.produtos import produtos_bp
 from routes.api.estoque import estoque_bp
 from routes.api.dashboard import dashboard_bp
 from utils.decorators import login_obrigatorio
+from flasgger import Swagger
 
 
 def criar_app():
@@ -24,6 +24,7 @@ def criar_app():
     )
     app.config.from_object(Config)
     db.init_app(app)
+    Swagger(app)
 
     for bp in (auth_bp, usuarios_bp, categorias_bp,
                produtos_bp, estoque_bp, dashboard_bp):
