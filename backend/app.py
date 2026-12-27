@@ -1,5 +1,5 @@
 from pathlib import Path
-from flask import Flask, render_template
+from flask import Flask, render_template, redirect
 from sqlalchemy import text
 from config import Config
 from database import db
@@ -35,7 +35,7 @@ def criar_app():
 
     @app.route("/")
     def inicio():
-        return render_template("login.html")
+         return redirect("/login")
 
     @app.route("/painel")
     @login_obrigatorio
