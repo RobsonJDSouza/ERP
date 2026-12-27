@@ -40,7 +40,7 @@ def criar_app():
     @app.route("/painel")
     @login_obrigatorio
     def painel():
-        return "Login realizado! (painel em construção)"
+            return render_template("painel.html")
 
     @app.route("/teste-banco")
     def teste_banco():
